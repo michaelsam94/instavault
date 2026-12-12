@@ -37,10 +37,22 @@ jobs:
         run: echo "sdk.dir=${ANDROID_SDK_ROOT:-$ANDROID_HOME}" > local.properties
 
       - name: Run domain tests
-        run: ./gradlew :core:domain:test --stacktrace --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew :core:domain:test --stacktrace --no-daemon && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Dependency download was rate limited. Retrying in $((attempt * 30))s."
+            sleep $((attempt * 30))
+          done
 
       - name: Build mock debug APK
-        run: ./gradlew :app:assembleMockDebug --stacktrace --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew :app:assembleMockDebug --stacktrace --no-daemon && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Dependency download was rate limited. Retrying in $((attempt * 30))s."
+            sleep $((attempt * 30))
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
