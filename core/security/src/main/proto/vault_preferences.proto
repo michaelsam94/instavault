@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+option java_package = "app.instavault.security.proto";
+option java_multiple_files = true;
+
+// Encrypted DataStore payload. Field numbers are stable.
+message VaultPreferences {
+  bytes pin_salt = 1;
+  bytes pin_hash = 2;
+  int32 pin_attempts = 3;
+  int64 lockout_until_ms = 4;
+  int64 client_seq = 5;
+  bool balance_masked = 6;
+  bool scramble_pin = 7;
+  bool dynamic_color = 8;
+  bool auto_sync_paused = 9;
+  string digit_style = 10;
+  bool force_offline = 11;
+  string injected_failure = 12;
+  bool onboarded = 13;
+  string phone = 14;
+  bool local_only = 15;
+  string device_id = 16;
+  bool strong_biometric = 17;
+  bool locked = 18;
+  bytes db_passphrase = 19;
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_sync_title">Sending queued transfers</string>
+    <string name="notif_sync_body_starting">Preparing queued transfers</string>
+    <string name="notif_action_pause_sync">Pause sync</string>
+    <string name="notif_sync_public_title">InstaVault is syncing</string>
+    <string name="notif_channel_transfers">Transfer results</string>
+    <string name="notif_channel_sync">Sync progress</string>
+    <string name="notif_channel_security">Security alerts</string>
+</resources>
