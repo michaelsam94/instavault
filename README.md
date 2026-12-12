@@ -4,6 +4,8 @@ Simulator — no real money is moved.
 
 **Instant transfers. Even offline.**
 
+**[Download the mock APK](https://github.com/michaelsam94/instavault/releases/latest/download/instavault-mock-debug.apk)**
+
 InstaVault is an Android wallet and instant-transfer simulator. Balances, billers, and settlement come from a simulated backend. The **SIMULATOR** badge stays in the top bar so the app is never mistaken for a real bank.
 
 ![Wallet home while offline, with a queued transfer](docs/screenshots/wallet.png)
@@ -39,20 +41,19 @@ The mock flavor runs entirely on the phone. The screenshot above is that build, 
 | Tablet list-detail layouts | Not in this build |
 | `sim` flavor talking to an HTTPS simulator | Flavor exists. This APK uses the in-process `mock` engine |
 
-## Install the APK from GitHub Actions
+## Download the APK
 
-Every push to `main`, and every pull request, builds `app-mock-debug.apk` and uploads it as the **instavault-mock-debug** artifact.
+Each push to `main` publishes the mock debug APK on [Releases](https://github.com/michaelsam94/instavault/releases). This link always downloads the newest build:
 
-1. Open the [Actions tab](https://github.com/michaelsam94/instavault/actions/workflows/build-apk.yml).
-2. Open the latest successful **Build APK** run.
-3. Download **instavault-mock-debug**.
-4. Install it:
+**[instavault-mock-debug.apk](https://github.com/michaelsam94/instavault/releases/latest/download/instavault-mock-debug.apk)**
+
+Install it:
 
 ```bash
-adb install -r app-mock-debug.apk
+adb install -r instavault-mock-debug.apk
 ```
 
-You can also start a build yourself from the Actions tab with **Run workflow**.
+Pull requests still build the same APK and keep it for 14 days as the **instavault-mock-debug** artifact on the [Build APK workflow](https://github.com/michaelsam94/instavault/actions/workflows/build-apk.yml). They are not published as releases. You can also start a build from that page with **Run workflow**.
 
 ## Build it yourself
 

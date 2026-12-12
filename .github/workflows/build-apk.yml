@@ -15,6 +15,8 @@ jobs:
     name: Assemble mock debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -61,3 +63,19 @@ jobs:
           path: app/build/outputs/apk/mock/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish the APK on Releases
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          src=$(find app/build/outputs/apk/mock/debug -type f -name '*.apk' ! -name '*unsigned*' | head -n 1)
+          test -n "$src"
+          cp "$src" instavault-mock-debug.apk
+          tag="mock-${GITHUB_SHA::7}"
+          gh release create "$tag" instavault-mock-debug.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Mock debug APK ${GITHUB_SHA::7}" \
+            --latest \
+            --notes "Simulator build from ${GITHUB_SHA}. No real money moves."
